@@ -48,13 +48,13 @@ class MPDStatus:
     @classmethod
     async def from_client(cls, client: MPDClient) -> MPDStatus:
         """Create an MPDStatus from MPDClient polls to status() and playlistinfo()."""
-        s = await client.status()  # ty:ignore[unresolved-attribute]
+        s = await client.status()  # ty:ignore[missing-attribute]
         song = s.get("song")
         pos = 0
         dur = 100
 
         if song is not None:
-            now_playing = await client.playlistinfo(song)  # ty:ignore[unresolved-attribute]
+            now_playing = await client.playlistinfo(song)  # ty:ignore[missing-attribute]
         else:
             return MPDStatus(
                 state=s["state"],

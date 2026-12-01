@@ -59,7 +59,7 @@ class PulseModule(Module):
         default_sink_name = (await self.pulse.server_info()).default_sink_name
         sinks: list[PulseSinkInfo] = await self.pulse.sink_list()
 
-        default_sink = next((sink for sink in sinks if sink.name == default_sink_name), None)  # ty:ignore[unresolved-attribute]
+        default_sink = next((sink for sink in sinks if sink.name == default_sink_name), None)  # ty:ignore[missing-attribute]
         if default_sink is None:
             return self.current_volume, self.current_muted, self.is_headset
 
