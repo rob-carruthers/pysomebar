@@ -84,8 +84,8 @@ class MPDStatus:
         return MPDStatus(
             state=s["state"],
             song=song,
-            artist=now_playing.get("artist", "Unknown"),
-            title=now_playing.get("title", "Unknown"),
+            artist=now_playing.get("artist", "Unknown").replace("&", "and"),
+            title=now_playing.get("title", "Unknown").replace("&", "and"),
             pos=pos,
             dur=dur,
         )
